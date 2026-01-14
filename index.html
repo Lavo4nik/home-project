@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Реєстрація для пошуку роботи</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <h1>Форма реєстрації користувача</h1>
+
+  <div id="netStatus" class="status"></div>
+
+  <div class="controls">
+    <label class="pill row" style="cursor:pointer;">
+      <input type="checkbox" id="serverDownToggle">
+      <span><b>Імітувати збій сервера</b> (сервер “не відповідає”)</span>
+    </label>
+
+    <button class="btn-secondary" type="button" id="btnSync">
+      Синхронізувати з LocalStorage → Сервер
+    </button>
+
+    <div class="pill muted" id="serverInfo">Server: OK</div>
+  </div>
+
+  <form id="userForm">
+    <div>
+      <label>Прізвище</label>
+      <input type="text" name="lastName" required>
+    </div>
+
+    <div>
+      <label>Ім’я</label>
+      <input type="text" name="firstName" required>
+    </div>
+
+    <div>
+      <label>Вік</label>
+      <input type="number" name="age" min="14" required>
+    </div>
+
+    <div>
+      <label>Освіта</label>
+      <select name="education" required>
+        <option value="">Оберіть</option>
+        <option>Середня</option>
+        <option>Середня спеціальна</option>
+        <option>Вища</option>
+      </select>
+    </div>
+
+    <div class="full">
+      <label>Бажана посада</label>
+      <input type="text" name="position" required>
+    </div>
+
+    <div class="full row">
+      <button class="btn" type="submit">Зберегти</button>
+      <button class="btn-secondary" type="button" id="btnLoad">Завантажити з "сервера"</button>
+      <button class="btn-secondary" type="button" id="btnClear">Очистити LocalStorage</button>
+    </div>
+
+    <div class="full muted">
+      Підказка: <b>OFFLINE</b> → LocalStorage. <b>ONLINE</b> → сервер.<br>
+      Якщо ввімкнути <b>“Імітувати збій сервера”</b>, то навіть при ONLINE дані будуть падати в LocalStorage (бо “сервер
+      не працює”).
+    </div>
+  </form>
+
+  <h2>Користувачі на сторінці</h2>
+  <div id="list" class="cards"></div>
+
+  <script src="js/app.js" defer></script>
+
+</body>
+
+</html>
